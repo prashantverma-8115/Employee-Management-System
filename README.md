@@ -1,77 +1,96 @@
 # Employee Management System
 
-A full-stack organizational and HR management web application built with **Python**, **Django**, **MySQL**, and **Bootstrap 5**. It enables administrators to manage company departments, maintain employee records, and monitor workforce statistics from a centralized dashboard.
+Employee Management System is a web-based application developed using Python and Django. It helps manage employee records and department information in one place. I developed this project to get practical experience with Django, MySQL and web application development.
 
 ## Features
 
-- **Admin Dashboard:** Centralized overview displaying real-time workforce metrics, department summaries, and quick navigation.
-- **Employee Management (CRUD):**
-  - Add, view, update, and remove employee records with server-side Django Forms validation.
-  - Interactive **Employee Directory** with search and filtering capabilities.
-  - Confirmation prompts before deleting employee records to prevent accidental data loss.
-- **Department Management (CRUD):**
-  - Create, list, edit, and delete organizational departments.
-  - Normalized relational mapping linking employees to their respective departments via Foreign Key constraints.
-- **Authentication & Security:**
-  - Protected administrative routes using Django's built-in authentication system.
-  - CSRF protection and environment-based database credential management (`python-dotenv`).
+- **Dashboard:** Displays total employees, total departments, active employees and recently added employees.
+- **Employee Management:** Add, view, update and delete employee records.
+- **Department Management:** Create, update, view and delete department records.
+- **Search:** Search employees using their first name, last name or email.
+- **Filters:** Filter employees by department and employment status.
+- **Pagination:** Display employee records across multiple pages.
+- **Authentication:** Login and logout functionality using Django authentication.
+- **Form Validation:** Handle employee and department data using Django ModelForms.
 
-## Tech Stack
+## Technologies Used
 
-- **Backend:** Python, Django (MVT Architecture)
-- **Database:** MySQL (configured with `PyMySQL`)
-- **Frontend:** HTML5, CSS3, Bootstrap 5
-- **Environment & Tools:** `python-dotenv`, Git, GitHub
+| Technology | Usage |
+|---|---|
+| Python | Backend programming |
+| Django | Backend framework and application logic |
+| MySQL | Relational database to store employee and department data |
+| PyMySQL | MySQL database connectivity |
+| HTML5 | Structure of web pages |
+| CSS3 | Styling and page layout |
+| JavaScript | Frontend interactions, where used |
+| Django ORM | Database queries and operations |
+| Git & GitHub | Version control and project management |
 
-## Project Structure
+## Django Concepts Used
 
-Employee-Management-System/
-├── config/                     # Project settings, URLs, WSGI/ASGI configuration
-│   ├── __init__.py             # PyMySQL initialization
-│   ├── settings.py
-│   └── urls.py
-├── employees/                  # Core HR & Employee management app
-│   ├── migrations/             # Database schema migrations
-│   ├── templates/
-│   │   ├── employees/          # Dashboard, Employee & Department templates
-│   │   └── registration/       # Login template
-│   ├── admin.py                # Django admin configuration
-│   ├── forms.py                # ModelForms for Employee and Department
-│   ├── models.py               # Department and Employee relational models
-│   ├── urls.py                 # App-level URL routing
-│   └── views.py                # CRUD views and dashboard logic
-├── .gitignore
-├── manage.py
-└── requirements.txt
+- **MVT Architecture:** Used Django's Model, View and Template structure to organize the application.
+- **Models:** Created Employee and Department models to manage database records.
+- **ForeignKey Relationship:** Connected employees with their respective departments.
+- **ModelForms:** Used Django ModelForms for handling employee and department forms.
+- **CRUD Operations:** Implemented Create, Read, Update and Delete functionality.
+- **Authentication:** Used Django's built-in login and logout system.
+- **ORM Queries:** Used Django ORM to retrieve and manage database records.
+- **Q Objects:** Used for searching across multiple employee fields.
+- **Filtering:** Applied filters to display employees based on department and status.
+- **Pagination:** Used Django Paginator to divide employee records into pages.
+- **URL Routing:** Connected application URLs with their respective views.
+- **Admin Panel:** Used Django Admin to manage application records.
 
-## Local Setup & Installation
+## Database
 
-1. **Clone the repository:**
-   git clone https://github.com
-   cd Employee-Management-System
+**MySQL** is used as the database for this project.
 
-2. **Create and activate a virtual environment:**
-   python -m venv venv
-   # On Windows:
-   venv\Scripts\activate
-   # On macOS/Linux:
-   source venv/bin/activate
+Two main models are used:
 
-3. **Install dependencies:**
-   pip install -r requirements.txt
+- **Department:** Stores department name, description and creation date.
+- **Employee:** Stores employee name, email, phone, department, designation, salary, joining date and employment status.
 
-4. **Configure environment variables:**
-   Create a `.env` file in the root directory and add your MySQL credentials:
-   DJANGO_SECRET_KEY=your-secret-key
-   DB_NAME=employee_db
-   DB_USER=root
-   DB_PASSWORD=your-mysql-password
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
+A ForeignKey relationship connects the Employee model with the Department model. The `PROTECT` option prevents deleting a department while employees are assigned to it.
 
-5. **Run database migrations and start the server:**
-   python manage.py makemigrations
-   python manage.py migrate
-   python manage.py runserver
+## Project Setup
 
-6. Open your browser and visit http://127.0.0.
+1. Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd Employee-Management-System
+```
+
+2. Create and activate a virtual environment:
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
+
+3. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+4. Create a MySQL database named `employee_db` and configure database credentials in the `.env` file.
+
+5. Apply migrations:
+
+```bash
+python manage.py migrate
+```
+
+6. Start the development server:
+
+```bash
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/` in your browser.
+
+## What I Learned
+
+While building this project, I learned how to develop a Django application, connect it with MySQL, create database relationships, implement CRUD operations, work with Django ORM, handle forms, and use authentication and pagination.
